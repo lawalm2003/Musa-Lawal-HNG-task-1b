@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <article data-testid="test-profile-card">
+      <div class="top">
+        <figure>
+          <img
+            src="https://i.pravatar.cc/150?img=12"
+            alt="Portrait of Lawal Musa"
+            data-testid="test-user-avatar"
+            width="100"
+            height="100"
+          />
+        </figure>
+
+        <header class="header-text">
+          <h2 data-testid="test-user-name">Lawal Musa</h2>
+          <div class="time-wrap">
+            <span class="time-label">epoch ms</span>
+            <!--
+              aria-live is intentionally omitted here.
+              Updating aria-live every second causes screen readers to
+              announce continuously, which is disruptive. The value is
+              visible and readable on demand. If a screen reader user
+              needs the value, they can navigate to the element directly.
+            -->
+            <span data-testid="test-user-time"></span>
+          </div>
+        </header>
+      </div>
+
+      <div class="divider" role="separator" aria-hidden="true"></div>
+
+      <p data-testid="test-user-bio">
+        Frontend developer focused on building scalable and user-friendly web
+        applications using modern frameworks like React and Vue.
+      </p>
+
+      <nav data-testid="test-user-social-links" aria-label="Social links">
+        <ul>
+          <li>
+            <a
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="test-user-social-twitter"
+              aria-label="Twitter (opens in new tab)"
+              >Twitter</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="test-user-social-github"
+              aria-label="GitHub (opens in new tab)"
+              >GitHub</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="test-user-social-linkedin"
+              aria-label="LinkedIn (opens in new tab)"
+              >LinkedIn</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <div class="divider" role="separator" aria-hidden="true"></div>
+
+      <div class="lists-row">
+        <section data-testid="test-user-hobbies">
+          <h3>Hobbies</h3>
+          <ul>
+            <li>Coding</li>
+            <li>Designing UI</li>
+            <li>Gaming</li>
+          </ul>
+        </section>
+
+        <section data-testid="test-user-dislikes">
+          <h3>Dislikes</h3>
+          <ul>
+            <li>Poor UX</li>
+            <li>Slow apps</li>
+            <li>Messy code</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <script>
+      const timeEl = document.querySelector('[data-testid="test-user-time"]');
+
+      function updateTime() {
+        timeEl.textContent = Date.now();
+      }
+
+      updateTime();
+      setInterval(updateTime, 1000);
+    </script>
+  </body>
+</html>
